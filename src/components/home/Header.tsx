@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, X, Plus, Loop } from "lucide-react";
+import { Menu, X, Plus, RefreshCw } from "lucide-react";
 import { useState } from "react";
 
 const navItems = [
@@ -18,7 +18,7 @@ export function Header() {
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2 text-ink">
           <div className="grid h-9 w-9 place-items-center rounded-xl border-2 border-ink bg-white shadow-[3px_3px_0_0_var(--color-ink)]">
-            <Loop className="h-5 w-5" strokeWidth={2.5} />
+            <RefreshCw className="h-5 w-5" strokeWidth={2.5} />
           </div>
           <span className="text-lg font-extrabold tracking-tight sm:text-xl">CampusLoop</span>
         </Link>
