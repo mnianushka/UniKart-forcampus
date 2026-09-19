@@ -1,0 +1,129 @@
+import { X } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { categories } from "@/lib/items";
+
+interface ListItemModalProps {
+  onClose: () => void;
+}
+
+const inputClass =
+  "w-full rounded-lg border-2 border-ink bg-white px-3 py-2 text-sm font-medium text-ink placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-mint";
+
+export function ListItemModal({ onClose }: ListItemModalProps) {
+  const [submitted, setSubmitted] = useState(false);
+
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setSubmitted(true);
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/40 p-4"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="List an item"
+    >
+      <div
+        className="card-raised w-full max-w-md bg-white p-5"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-between">
+          <h3 className="text-xl font-extrabold text-ink">List Something</h3>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close form"
+            className="grid h-9 w-9 place-items-center rounded-lg border-2 border-ink bg-white shadow-[2px_2px_0_0_var(--color-ink)]"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        {submitted ? (
+          <div className="py-8 text-center">
+            <p className="text-lg font-extrabold text-ink">Item listed!</p>
+            <p className="mt-2 text-sm font-medium text-muted-foreground">
+              Your item is now visible to students on your campus.
+            </p>
+            <button type="button" onClick={onClose} className="btn-primary mt-5 text-sm">
+              Done
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="mt-4 space-y-3">
+            <div>
+              <label htmlFor="item-name" className="mb-1 block text-sm font-bold text-ink">
+                Item name
+              </label>
+              <input
+                id="item-name"
+                required
+                placeholder="e.g. Scientific Calculator"
+                className={inputClass}
+              />
+            </div>
+
+            <div>
+              <label htmlFor="item-category" className="mb-1 block text-sm font-bold text-ink">
+                Category
+              </label>
+              <select id="item-category" required className={inputClass} defaultValue="">
+                <option value="" disabled>
+                  Pick a category
+                </option>
+                {categories.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label htmlFor="item-duration" className="mb-1 block text-sm font-bold text-ink">
+                  Available for
+                </label>
+                <input
+                  id="item-duration"
+                  required
+                  placeholder="e.g. 1 week"
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label htmlFor="item-location" className="mb-1 block text-sm font-bold text-ink">
+                  Campus spot
+                </label>
+                <input
+                  id="item-location"
+                  required
+                  placeholder="e.g. Hostel B"
+                  className={inputClass}
+                />
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="item-description" className="mb-1 block text-sm font-bold text-ink">
+                Description
+              </label>
+              <textarea
+                id="item-description"
+                rows={3}
+                placeholder="Condition, what's included, anything borrowers should know..."
+                className={inputClass}
+              />
+            </div>
+
+            <button type="submit" className="btn-primary w-full text-sm">
+              List Item
+            </button>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}

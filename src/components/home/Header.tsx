@@ -3,14 +3,25 @@ import { Menu, X, Plus, RefreshCw } from "lucide-react";
 import { useState } from "react";
 
 const navItems = [
-  { label: "Home", href: "/" },
-  { label: "Browse", href: "#" },
-  { label: "My Stuff", href: "#" },
-  { label: "Profile", href: "#" },
-];
+  { label: "Home", to: "/" },
+  { label: "Browse", to: "/browse" },
+  { label: "My Stuff", to: null },
+  { label: "Profile", to: null },
+] as const;
 
-export function Header() {
+interface HeaderProps {
+  onListSomething?: () => void;
+}
+
+export function Header({ onListSomething }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const listButton = (
+    <>
+      <Plus className="h-4 w-4" />
+      List Something
+    </>
+  );
 
   return (
     <header className="sticky top-0 z-50 border-b-2 border-ink bg-mint">
@@ -26,33 +37,35 @@ export function Header() {
         {/* Desktop nav */}
         <nav className="hidden items-center gap-1 md:flex">
           {navItems.map((item) =>
-            item.href === "/" ? (
+            item.to ? (
               <Link
                 key={item.label}
-                to="/"
+                to={item.to}
                 activeProps={{ className: "bg-white/60" }}
                 className="rounded-lg px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-white/40"
               >
                 {item.label}
               </Link>
             ) : (
-              <a
+              <span
                 key={item.label}
-                href={item.href}
-                className="rounded-lg px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-white/40"
+                className="rounded-lg px-4 py-2 text-sm font-semibold text-ink/50"
               >
                 {item.label}
-              </a>
+              </span>
             )
           )}
         </nav>
 
         {/* CTA + mobile toggle */}
         <div className="flex items-center gap-2">
-          <a href="#" className="btn-primary hidden text-sm sm:inline-flex">
-            <Plus className="h-4 w-4" />
-            List Something
-          </a>
+          <button
+            type="button"
+            onClick={onListSomething}
+            className="btn-primary hidden text-sm sm:inline-flex"
+          >
+            {listButton}
+          </button>
           <button
             type="button"
             onClick={() => setMobileOpen((o) => !o)}
@@ -69,30 +82,34 @@ export function Header() {
         <div className="border-t-2 border-ink bg-mint md:hidden">
           <nav className="section-padding mx-auto max-w-6xl space-y-1 py-3">
             {navItems.map((item) =>
-              item.href === "/" ? (
+              item.to ? (
                 <Link
                   key={item.label}
-                  to="/"
+                  to={item.to}
                   onClick={() => setMobileOpen(false)}
                   className="block rounded-lg px-4 py-3 text-base font-semibold text-ink hover:bg-white/40"
                 >
                   {item.label}
                 </Link>
               ) : (
-                <a
+                <span
                   key={item.label}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="block rounded-lg px-4 py-3 text-base font-semibold text-ink hover:bg-white/40"
+                  className="block rounded-lg px-4 py-3 text-base font-semibold text-ink/50"
                 >
                   {item.label}
-                </a>
+                </span>
               )
             )}
-            <a href="#" className="btn-primary mt-3 w-full text-sm">
-              <Plus className="h-4 w-4" />
-              List Something
-            </a>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onListSomething?.();
+              }}
+              className="btn-primary mt-3 w-full text-sm"
+            >
+              {listButton}
+            </button>
           </nav>
         </div>
       )}

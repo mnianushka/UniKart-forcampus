@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
 
 import { Header } from "@/components/home/Header";
 import { SearchHero } from "@/components/home/SearchHero";
@@ -7,6 +8,9 @@ import { NearbyItems } from "@/components/home/NearbyItems";
 import { CampusScore } from "@/components/home/CampusScore";
 import { QuickActions } from "@/components/home/QuickActions";
 import { Footer } from "@/components/home/Footer";
+import { ItemDetailModal } from "@/components/home/ItemDetailModal";
+import { ListItemModal } from "@/components/home/ListItemModal";
+import { items, type CampusItem } from "@/lib/items";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -34,17 +38,36 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState<string | null>(null);
+  const [selectedItem, setSelectedItem] = useState<CampusItem | null>(null);
+  const [listOpen, setListOpen] = useState(false);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return items.filter((item) => {
+      const matchesQuery = q === "" || item.name.toLowerCase().includes(q);
+      const matchesCategory = category === null || item.category === category;
+      return matchesQuery && matchesCategory;
+    });
+  }, [query, category]);
+
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <Header />
+      <Header onListSomething={() => setListOpen(true)} />
       <main className="flex-1">
-        <SearchHero />
-        <CategoryGrid />
-        <NearbyItems />
+        <SearchHero query={query} onQueryChange={setQuery} />
+        <CategoryGrid selected={category} onSelect={setCategory} />
+        <NearbyItems items={filtered} onView={setSelectedItem} />
         <CampusScore />
-        <QuickActions />
+        <QuickActions onListSomething={() => setListOpen(true)} />
       </main>
       <Footer />
+
+      {selectedItem && (
+        <ItemDetailModal item={selectedItem} onClose={() => setSelectedItem(null)} />
+      )}
+      {listOpen && <ListItemModal onClose={() => setListOpen(false)} />}
     </div>
   );
 }

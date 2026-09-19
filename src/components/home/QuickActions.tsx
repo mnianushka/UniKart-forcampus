@@ -1,11 +1,16 @@
 import { Search, Plus } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
-export function QuickActions() {
+interface QuickActionsProps {
+  onListSomething: () => void;
+}
+
+export function QuickActions({ onListSomething }: QuickActionsProps) {
   return (
     <section className="section-padding mx-auto max-w-4xl py-8 sm:py-12">
       <div className="grid gap-4 sm:grid-cols-2">
-        <a
-          href="#"
+        <Link
+          to="/browse"
           className="card-raised card-raised-hover flex items-center justify-between bg-white p-6"
         >
           <div>
@@ -15,11 +20,12 @@ export function QuickActions() {
           <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-mint/40 text-ink">
             <Search className="h-6 w-6" />
           </div>
-        </a>
+        </Link>
 
-        <a
-          href="#"
-          className="card-raised card-raised-hover flex items-center justify-between bg-sun/30 p-6"
+        <button
+          type="button"
+          onClick={onListSomething}
+          className="card-raised card-raised-hover flex items-center justify-between bg-sun/30 p-6 text-left"
         >
           <div>
             <p className="text-sm font-semibold text-ink/70">Share with campus</p>
@@ -28,7 +34,7 @@ export function QuickActions() {
           <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-ink">
             <Plus className="h-6 w-6" />
           </div>
-        </a>
+        </button>
       </div>
     </section>
   );
