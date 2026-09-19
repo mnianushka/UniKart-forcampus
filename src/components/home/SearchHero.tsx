@@ -1,6 +1,11 @@
 import { Search, MapPin } from "lucide-react";
 
-export function SearchHero() {
+interface SearchHeroProps {
+  query: string;
+  onQueryChange: (value: string) => void;
+}
+
+export function SearchHero({ query, onQueryChange }: SearchHeroProps) {
   return (
     <section className="section-padding mx-auto max-w-4xl pt-10 pb-6 text-center sm:pt-16 sm:pb-10">
       <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">
@@ -12,6 +17,8 @@ export function SearchHero() {
           <Search className="h-5 w-5 shrink-0 text-muted-foreground sm:h-6 sm:w-6" />
           <input
             type="text"
+            value={query}
+            onChange={(e) => onQueryChange(e.target.value)}
             placeholder="Search for books, calculators, chargers..."
             className="w-full bg-transparent text-base font-medium text-ink placeholder:text-muted-foreground focus:outline-none sm:text-lg"
           />
@@ -20,7 +27,7 @@ export function SearchHero() {
 
       <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-mint/40 px-3 py-1 text-sm font-medium text-ink">
         <MapPin className="h-4 w-4" />
-        Available near your campus
+        Available on your campus
       </p>
     </section>
   );
