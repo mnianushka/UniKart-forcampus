@@ -2,7 +2,7 @@ import type { CampusItem } from "@/lib/items";
 import { ItemCard } from "./ItemCard";
 
 interface NearbyItemsProps {
-  items: CampusItem[];
+  items?: CampusItem[];
   onView: (item: CampusItem) => void;
 }
 
