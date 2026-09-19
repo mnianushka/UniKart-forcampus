@@ -6,7 +6,7 @@ interface NearbyItemsProps {
   onView: (item: CampusItem) => void;
 }
 
-export function NearbyItems({ items, onView }: NearbyItemsProps) {
+export function NearbyItems({ items = [], onView }: NearbyItemsProps) {
   return (
     <section className="section-padding mx-auto max-w-6xl py-8 sm:py-12">
       <h2 className="text-xl font-extrabold text-ink sm:text-2xl">Available Around You</h2>
