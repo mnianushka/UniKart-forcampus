@@ -15,6 +15,16 @@ export function ListItemModal({ onClose }: ListItemModalProps) {
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const form = new FormData(e.currentTarget);
+    const status = String(form.get("status") ?? "Lend");
+    addListing({
+      name: String(form.get("name") ?? "").trim(),
+      category: String(form.get("category") ?? ""),
+      status: status === "Borrow" ? "Borrow" : "Lend",
+      duration: String(form.get("duration") ?? "").trim(),
+      location: String(form.get("location") ?? "").trim(),
+      description: String(form.get("description") ?? "").trim(),
+    });
     setSubmitted(true);
   }
 
