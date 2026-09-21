@@ -5,8 +5,8 @@ import { useState } from "react";
 const navItems = [
   { label: "Home", to: "/" },
   { label: "Browse", to: "/browse" },
-  { label: "My Stuff", to: null },
-  { label: "Profile", to: null },
+  { label: "My Stuff", to: "/my-stuff" },
+  { label: "Profile", to: "/profile" },
 ] as const;
 
 interface HeaderProps {
@@ -36,25 +36,17 @@ export function Header({ onListSomething }: HeaderProps) {
 
         {/* Desktop nav */}
         <nav className="hidden items-center gap-1 md:flex">
-          {navItems.map((item) =>
-            item.to ? (
-              <Link
-                key={item.label}
-                to={item.to}
-                activeProps={{ className: "bg-white/60" }}
-                className="rounded-lg px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-white/40"
-              >
-                {item.label}
-              </Link>
-            ) : (
-              <span
-                key={item.label}
-                className="rounded-lg px-4 py-2 text-sm font-semibold text-ink/50"
-              >
-                {item.label}
-              </span>
-            )
-          )}
+          {navItems.map((item) => (
+            <Link
+              key={item.label}
+              to={item.to}
+              activeOptions={{ exact: item.to === "/" }}
+              activeProps={{ className: "bg-white/60" }}
+              className="rounded-lg px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-white/40"
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
         {/* CTA + mobile toggle */}
@@ -81,25 +73,16 @@ export function Header({ onListSomething }: HeaderProps) {
       {mobileOpen && (
         <div className="border-t-2 border-ink bg-mint md:hidden">
           <nav className="section-padding mx-auto max-w-6xl space-y-1 py-3">
-            {navItems.map((item) =>
-              item.to ? (
-                <Link
-                  key={item.label}
-                  to={item.to}
-                  onClick={() => setMobileOpen(false)}
-                  className="block rounded-lg px-4 py-3 text-base font-semibold text-ink hover:bg-white/40"
-                >
-                  {item.label}
-                </Link>
-              ) : (
-                <span
-                  key={item.label}
-                  className="block rounded-lg px-4 py-3 text-base font-semibold text-ink/50"
-                >
-                  {item.label}
-                </span>
-              )
-            )}
+            {navItems.map((item) => (
+              <Link
+                key={item.label}
+                to={item.to}
+                onClick={() => setMobileOpen(false)}
+                className="block rounded-lg px-4 py-3 text-base font-semibold text-ink hover:bg-white/40"
+              >
+                {item.label}
+              </Link>
+            ))}
             <button
               type="button"
               onClick={() => {
