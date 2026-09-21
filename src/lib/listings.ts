@@ -93,7 +93,7 @@ export function addListing(input: {
     duration: input.duration,
     location: input.location,
     description: input.description || "No extra details added yet.",
-    color: palette[current.length % palette.length],
+    color: palette[current.length % palette.length] ?? "bg-sky-100",
     owner: "You",
     createdAt: Date.now(),
   };

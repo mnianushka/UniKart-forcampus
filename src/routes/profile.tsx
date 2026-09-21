@@ -1,0 +1,96 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Trophy, Package, Clock, Star, MapPin } from "lucide-react";
+
+import { Header } from "@/components/home/Header";
+import { Footer } from "@/components/home/Footer";
+import { useUserListings } from "@/lib/listings";
+
+export const Route = createFileRoute("/profile")({
+  head: () => ({
+    meta: [
+      { title: "Profile — CampusLoop" },
+      {
+        name: "description",
+        content: "Your CampusLoop profile: campus score, sharing activity, and the items you've listed.",
+      },
+      { property: "og:title", content: "Profile — CampusLoop" },
+      {
+        property: "og:description",
+        content: "Your CampusLoop profile: campus score, sharing activity, and the items you've listed.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: ProfilePage,
+});
+
+function ProfilePage() {
+  const mine = useUserListings();
+  const score = 120 + mine.length * 10;
+
+  const stats = [
+    { label: "Items listed", value: String(mine.length), icon: Package },
+    { label: "Returned on time", value: "100%", icon: Clock },
+    { label: "Average rating", value: "4.8", icon: Star },
+  ];
+
+  return (
+    <div className="flex min-h-screen flex-col bg-background">
+      <Header />
+      <main className="section-padding mx-auto w-full max-w-4xl flex-1 py-8 sm:py-12">
+        <div className="card-raised bg-white p-6 sm:p-8">
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="grid h-16 w-16 place-items-center rounded-full border-2 border-ink bg-mint text-xl font-extrabold text-ink shadow-[3px_3px_0_0_var(--color-ink)]">
+              A
+            </div>
+            <div>
+              <h1 className="text-2xl font-extrabold text-ink">Anushka</h1>
+              <p className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground">
+                <MapPin className="h-4 w-4" />
+                Hostel B, Main Campus
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-6 rounded-2xl border-2 border-ink bg-cream p-5 text-center shadow-[3px_3px_0_0_var(--color-ink)]">
+            <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-sun/30 text-ink">
+              <Trophy className="h-6 w-6" />
+            </div>
+            <p className="mt-3 text-sm font-bold text-ink">Your Campus Score</p>
+            <p className="text-4xl font-extrabold text-ink">{score} points</p>
+            <span className="mt-2 inline-block rounded-full bg-mint/40 px-3 py-1 text-sm font-bold text-ink">
+              Trusted Sharer
+            </span>
+          </div>
+
+          <div className="mt-6 grid gap-3 sm:grid-cols-3">
+            {stats.map((s) => {
+              const Icon = s.icon;
+              return (
+                <div
+                  key={s.label}
+                  className="rounded-xl border-2 border-ink bg-white p-4 text-center shadow-[3px_3px_0_0_var(--color-ink)]"
+                >
+                  <Icon className="mx-auto h-5 w-5 text-ink" />
+                  <p className="mt-2 text-xl font-extrabold text-ink">{s.value}</p>
+                  <p className="text-xs font-semibold text-muted-foreground">{s.label}</p>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link to="/my-stuff" className="btn-primary text-sm">
+              View my listings
+            </Link>
+            <Link to="/browse" className="btn-secondary text-sm">
+              Browse campus items
+            </Link>
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+}
