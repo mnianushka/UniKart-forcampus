@@ -36,25 +36,17 @@ export function Header({ onListSomething }: HeaderProps) {
 
         {/* Desktop nav */}
         <nav className="hidden items-center gap-1 md:flex">
-          {navItems.map((item) =>
-            item.to ? (
-              <Link
-                key={item.label}
-                to={item.to}
-                activeProps={{ className: "bg-white/60" }}
-                className="rounded-lg px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-white/40"
-              >
-                {item.label}
-              </Link>
-            ) : (
-              <span
-                key={item.label}
-                className="rounded-lg px-4 py-2 text-sm font-semibold text-ink/50"
-              >
-                {item.label}
-              </span>
-            )
-          )}
+          {navItems.map((item) => (
+            <Link
+              key={item.label}
+              to={item.to}
+              activeOptions={{ exact: item.to === "/" }}
+              activeProps={{ className: "bg-white/60" }}
+              className="rounded-lg px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-white/40"
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
         {/* CTA + mobile toggle */}
