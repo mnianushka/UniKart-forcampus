@@ -10,7 +10,8 @@ import { QuickActions } from "@/components/home/QuickActions";
 import { Footer } from "@/components/home/Footer";
 import { ItemDetailModal } from "@/components/home/ItemDetailModal";
 import { ListItemModal } from "@/components/home/ListItemModal";
-import { items, type CampusItem } from "@/lib/items";
+import { type CampusItem } from "@/lib/items";
+import { useAllItems } from "@/lib/listings";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -42,15 +43,16 @@ function HomePage() {
   const [category, setCategory] = useState<string | null>(null);
   const [selectedItem, setSelectedItem] = useState<CampusItem | null>(null);
   const [listOpen, setListOpen] = useState(false);
+  const allItems = useAllItems();
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return items.filter((item) => {
+    return allItems.filter((item) => {
       const matchesQuery = q === "" || item.name.toLowerCase().includes(q);
       const matchesCategory = category === null || item.category === category;
       return matchesQuery && matchesCategory;
     });
-  }, [query, category]);
+  }, [query, category, allItems]);
 
   return (
     <div className="flex min-h-screen flex-col bg-background">

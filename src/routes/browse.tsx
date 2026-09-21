@@ -6,7 +6,8 @@ import { Header } from "@/components/home/Header";
 import { Footer } from "@/components/home/Footer";
 import { ItemCard } from "@/components/home/ItemCard";
 import { ItemDetailModal } from "@/components/home/ItemDetailModal";
-import { categories, items, type CampusItem } from "@/lib/items";
+import { categories, type CampusItem } from "@/lib/items";
+import { useAllItems } from "@/lib/listings";
 
 export const Route = createFileRoute("/browse")({
   head: () => ({
@@ -34,15 +35,16 @@ function BrowsePage() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<string | null>(null);
   const [selectedItem, setSelectedItem] = useState<CampusItem | null>(null);
+  const allItems = useAllItems();
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return items.filter((item) => {
+    return allItems.filter((item) => {
       const matchesQuery = q === "" || item.name.toLowerCase().includes(q);
       const matchesCategory = category === null || item.category === category;
       return matchesQuery && matchesCategory;
     });
-  }, [query, category]);
+  }, [query, category, allItems]);
 
   return (
     <div className="flex min-h-screen flex-col bg-background">

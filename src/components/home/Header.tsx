@@ -5,8 +5,8 @@ import { useState } from "react";
 const navItems = [
   { label: "Home", to: "/" },
   { label: "Browse", to: "/browse" },
-  { label: "My Stuff", to: null },
-  { label: "Profile", to: null },
+  { label: "My Stuff", to: "/my-stuff" },
+  { label: "Profile", to: "/profile" },
 ] as const;
 
 interface HeaderProps {
