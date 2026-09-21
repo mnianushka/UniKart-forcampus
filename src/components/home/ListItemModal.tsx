@@ -1,6 +1,7 @@
 import { X } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { categories } from "@/lib/items";
+import { addListing } from "@/lib/listings";
 
 interface ListItemModalProps {
   onClose: () => void;

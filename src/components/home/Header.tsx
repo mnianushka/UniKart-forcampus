@@ -73,25 +73,16 @@ export function Header({ onListSomething }: HeaderProps) {
       {mobileOpen && (
         <div className="border-t-2 border-ink bg-mint md:hidden">
           <nav className="section-padding mx-auto max-w-6xl space-y-1 py-3">
-            {navItems.map((item) =>
-              item.to ? (
-                <Link
-                  key={item.label}
-                  to={item.to}
-                  onClick={() => setMobileOpen(false)}
-                  className="block rounded-lg px-4 py-3 text-base font-semibold text-ink hover:bg-white/40"
-                >
-                  {item.label}
-                </Link>
-              ) : (
-                <span
-                  key={item.label}
-                  className="block rounded-lg px-4 py-3 text-base font-semibold text-ink/50"
-                >
-                  {item.label}
-                </span>
-              )
-            )}
+            {navItems.map((item) => (
+              <Link
+                key={item.label}
+                to={item.to}
+                onClick={() => setMobileOpen(false)}
+                className="block rounded-lg px-4 py-3 text-base font-semibold text-ink hover:bg-white/40"
+              >
+                {item.label}
+              </Link>
+            ))}
             <button
               type="button"
               onClick={() => {
