@@ -70,26 +70,44 @@ export function ListItemModal({ onClose }: ListItemModalProps) {
               </label>
               <input
                 id="item-name"
+                name="name"
                 required
                 placeholder="e.g. Scientific Calculator"
                 className={inputClass}
               />
             </div>
 
-            <div>
-              <label htmlFor="item-category" className="mb-1 block text-sm font-bold text-ink">
-                Category
-              </label>
-              <select id="item-category" required className={inputClass} defaultValue="">
-                <option value="" disabled>
-                  Pick a category
-                </option>
-                {categories.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label htmlFor="item-category" className="mb-1 block text-sm font-bold text-ink">
+                  Category
+                </label>
+                <select
+                  id="item-category"
+                  name="category"
+                  required
+                  className={inputClass}
+                  defaultValue=""
+                >
+                  <option value="" disabled>
+                    Pick a category
                   </option>
-                ))}
-              </select>
+                  {categories.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="item-status" className="mb-1 block text-sm font-bold text-ink">
+                  Type
+                </label>
+                <select id="item-status" name="status" className={inputClass} defaultValue="Lend">
+                  <option value="Lend">Lend</option>
+                  <option value="Borrow">Borrow</option>
+                </select>
+              </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
@@ -99,6 +117,7 @@ export function ListItemModal({ onClose }: ListItemModalProps) {
                 </label>
                 <input
                   id="item-duration"
+                  name="duration"
                   required
                   placeholder="e.g. 1 week"
                   className={inputClass}
@@ -110,6 +129,7 @@ export function ListItemModal({ onClose }: ListItemModalProps) {
                 </label>
                 <input
                   id="item-location"
+                  name="location"
                   required
                   placeholder="e.g. Hostel B"
                   className={inputClass}
@@ -123,6 +143,7 @@ export function ListItemModal({ onClose }: ListItemModalProps) {
               </label>
               <textarea
                 id="item-description"
+                name="description"
                 rows={3}
                 placeholder="Condition, what's included, anything borrowers should know..."
                 className={inputClass}
