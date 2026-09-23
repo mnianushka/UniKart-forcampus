@@ -52,9 +52,11 @@ function ProfilePage() {
   const lendPoints = lent.length * 10;
   const returnPoints = borrowed.filter((b) => b.when.startsWith("Returned")).length * 5;
   const ratingPoints = 30;
-  const score = 120 + listedPoints;
+  const welcomePoints = 60;
+  const score = welcomePoints + listedPoints + lendPoints + returnPoints + ratingPoints;
 
   const pointRows = [
+    { label: "Welcome bonus", value: welcomePoints, icon: Trophy },
     { label: "Items you listed", value: listedPoints, icon: Plus },
     { label: "Things you lent out", value: lendPoints, icon: ArrowUpRight },
     { label: "Returned on time", value: returnPoints, icon: Clock },
