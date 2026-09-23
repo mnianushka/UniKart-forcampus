@@ -36,7 +36,6 @@ export const Route = createFileRoute("/profile")({
 
 function ProfilePage() {
   const mine = useUserListings();
-  const score = 120 + mine.length * 10;
 
   const borrowed = [
     { name: "Scientific Calculator", from: "Priya S.", when: "Returned · last week" },
