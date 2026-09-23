@@ -38,11 +38,37 @@ function ProfilePage() {
   const mine = useUserListings();
   const score = 120 + mine.length * 10;
 
+  const borrowed = [
+    { name: "Scientific Calculator", from: "Priya S.", when: "Returned · last week" },
+    { name: "HDMI Cable", from: "Dev P.", when: "Returned · 2 weeks ago" },
+    { name: "Badminton Racket", from: "Arjun T.", when: "Borrowed · due in 2 days" },
+  ];
+
+  const lent = [
+    { name: "Lab Coat", to: "Rahul M.", when: "Returned · last month" },
+    { name: "Screwdriver Set", to: "Meera J.", when: "Out now · back on Friday" },
+  ];
+
+  const listedPoints = mine.length * 10;
+  const lendPoints = lent.length * 10;
+  const returnPoints = borrowed.filter((b) => b.when.startsWith("Returned")).length * 5;
+  const ratingPoints = 30;
+  const score = 120 + listedPoints;
+
+  const pointRows = [
+    { label: "Items you listed", value: listedPoints, icon: Plus },
+    { label: "Things you lent out", value: lendPoints, icon: ArrowUpRight },
+    { label: "Returned on time", value: returnPoints, icon: Clock },
+    { label: "Good ratings received", value: ratingPoints, icon: Star },
+  ];
+
   const stats = [
     { label: "Items listed", value: String(mine.length), icon: Package },
-    { label: "Returned on time", value: "100%", icon: Clock },
+    { label: "Times borrowed", value: String(borrowed.length), icon: ArrowDownLeft },
+    { label: "Times lent", value: String(lent.length), icon: ArrowUpRight },
     { label: "Average rating", value: "4.8", icon: Star },
   ];
+
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
