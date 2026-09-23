@@ -1,7 +1,8 @@
-import { X } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { ImagePlus, X } from "lucide-react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import { categories } from "@/lib/items";
 import { addListing } from "@/lib/listings";
+import { fileToDataUrl } from "@/lib/image";
 
 interface ListItemModalProps {
   onClose: () => void;
@@ -12,6 +13,19 @@ const inputClass =
 
 export function ListItemModal({ onClose }: ListItemModalProps) {
   const [submitted, setSubmitted] = useState(false);
+  const [photo, setPhoto] = useState("");
+  const [photoError, setPhotoError] = useState("");
+
+  async function handlePhoto(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setPhotoError("");
+    try {
+      setPhoto(await fileToDataUrl(file));
+    } catch {
+      setPhotoError("We couldn't use that picture. Try a JPG or PNG.");
+    }
+  }
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -24,6 +38,7 @@ export function ListItemModal({ onClose }: ListItemModalProps) {
       duration: String(form.get("duration") ?? "").trim(),
       location: String(form.get("location") ?? "").trim(),
       description: String(form.get("description") ?? "").trim(),
+      image: photo,
     });
     setSubmitted(true);
   }
@@ -64,6 +79,47 @@ export function ListItemModal({ onClose }: ListItemModalProps) {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-4 space-y-3">
+            <div>
+              <span className="mb-1 block text-sm font-bold text-ink">Photo</span>
+              <div className="flex items-center gap-3">
+                <div className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-xl border-2 border-ink bg-cream shadow-[2px_2px_0_0_var(--color-ink)]">
+                  {photo ? (
+                    <img src={photo} alt="Item preview" className="h-full w-full object-cover" />
+                  ) : (
+                    <ImagePlus className="h-6 w-6 text-ink" />
+                  )}
+                </div>
+                <div className="flex-1">
+                  <label
+                    htmlFor="item-photo"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-lg border-2 border-ink bg-white px-3 py-2 text-sm font-bold text-ink shadow-[2px_2px_0_0_var(--color-ink)]"
+                  >
+                    <ImagePlus className="h-4 w-4" />
+                    {photo ? "Change photo" : "Add a photo"}
+                  </label>
+                  <input
+                    id="item-photo"
+                    type="file"
+                    accept="image/*"
+                    className="sr-only"
+                    onChange={handlePhoto}
+                  />
+                  {photo && (
+                    <button
+                      type="button"
+                      onClick={() => setPhoto("")}
+                      className="ml-2 text-xs font-bold text-muted-foreground underline"
+                    >
+                      Remove
+                    </button>
+                  )}
+                  {photoError && (
+                    <p className="mt-1 text-xs font-semibold text-destructive">{photoError}</p>
+                  )}
+                </div>
+              </div>
+            </div>
+
             <div>
               <label htmlFor="item-name" className="mb-1 block text-sm font-bold text-ink">
                 Item name

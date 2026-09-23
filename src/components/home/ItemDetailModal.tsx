@@ -19,8 +19,12 @@ export function ItemDetailModal({ item, onClose }: ItemDetailModalProps) {
         className="card-raised w-full max-w-md overflow-hidden bg-white"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className={`relative h-40 ${item.color} grid place-items-center`}>
-          <div className="h-20 w-20 rounded-2xl border-2 border-ink bg-white/80 shadow-[3px_3px_0_0_var(--color-ink)]" />
+        <div className={`relative h-40 ${item.color} grid place-items-center overflow-hidden`}>
+          {item.image ? (
+            <img src={item.image} alt={item.name} className="h-full w-full object-cover" />
+          ) : (
+            <div className="h-20 w-20 rounded-2xl border-2 border-ink bg-white/80 shadow-[3px_3px_0_0_var(--color-ink)]" />
+          )}
           <button
             type="button"
             onClick={onClose}

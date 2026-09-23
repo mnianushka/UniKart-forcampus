@@ -9,8 +9,12 @@ interface ItemCardProps {
 export function ItemCard({ item, onView }: ItemCardProps) {
   return (
     <div className="card-raised flex flex-col overflow-hidden bg-white">
-      <div className={`h-36 w-full ${item.color} grid place-items-center`}>
-        <div className="h-16 w-16 rounded-2xl border-2 border-ink bg-white/80 shadow-[3px_3px_0_0_var(--color-ink)]" />
+      <div className={`h-36 w-full ${item.color} grid place-items-center overflow-hidden`}>
+        {item.image ? (
+          <img src={item.image} alt={item.name} className="h-full w-full object-cover" />
+        ) : (
+          <div className="h-16 w-16 rounded-2xl border-2 border-ink bg-white/80 shadow-[3px_3px_0_0_var(--color-ink)]" />
+        )}
       </div>
 
       <div className="flex flex-1 flex-col p-4">
