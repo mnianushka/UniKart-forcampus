@@ -114,6 +114,93 @@ function ProfilePage() {
             })}
           </div>
 
+          <h2 className="mt-8 text-lg font-extrabold text-ink">Activity summary</h2>
+
+          <div className="mt-3 grid gap-3 md:grid-cols-2">
+            <div className="rounded-xl border-2 border-ink bg-white p-4 shadow-[3px_3px_0_0_var(--color-ink)]">
+              <p className="flex items-center gap-2 text-sm font-extrabold text-ink">
+                <Package className="h-4 w-4" /> Items you listed
+              </p>
+              <ul className="mt-3 space-y-2">
+                {mine.length === 0 && (
+                  <li className="text-sm font-medium text-muted-foreground">
+                    You haven't listed anything yet.
+                  </li>
+                )}
+                {mine.map((item) => (
+                  <li
+                    key={item.id}
+                    className="flex items-center justify-between gap-3 rounded-lg bg-cream px-3 py-2"
+                  >
+                    <span className="text-sm font-bold text-ink">{item.name}</span>
+                    <span className="text-xs font-semibold text-muted-foreground">
+                      {item.status} · {item.duration}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-xl border-2 border-ink bg-white p-4 shadow-[3px_3px_0_0_var(--color-ink)]">
+              <p className="flex items-center gap-2 text-sm font-extrabold text-ink">
+                <Trophy className="h-4 w-4" /> Campus Score points earned
+              </p>
+              <ul className="mt-3 space-y-2">
+                {pointRows.map((row) => {
+                  const Icon = row.icon;
+                  return (
+                    <li
+                      key={row.label}
+                      className="flex items-center justify-between gap-3 rounded-lg bg-cream px-3 py-2"
+                    >
+                      <span className="flex items-center gap-2 text-sm font-semibold text-ink">
+                        <Icon className="h-4 w-4" />
+                        {row.label}
+                      </span>
+                      <span className="text-sm font-extrabold text-ink">+{row.value}</span>
+                    </li>
+                  );
+                })}
+                <li className="flex items-center justify-between gap-3 rounded-lg bg-mint/40 px-3 py-2">
+                  <span className="text-sm font-extrabold text-ink">Total</span>
+                  <span className="text-sm font-extrabold text-ink">{score} points</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="rounded-xl border-2 border-ink bg-white p-4 shadow-[3px_3px_0_0_var(--color-ink)]">
+              <p className="flex items-center gap-2 text-sm font-extrabold text-ink">
+                <ArrowDownLeft className="h-4 w-4" /> Borrowing history
+              </p>
+              <ul className="mt-3 space-y-2">
+                {borrowed.map((b) => (
+                  <li key={b.name} className="rounded-lg bg-cream px-3 py-2">
+                    <p className="text-sm font-bold text-ink">{b.name}</p>
+                    <p className="text-xs font-semibold text-muted-foreground">
+                      From {b.from} · {b.when}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-xl border-2 border-ink bg-white p-4 shadow-[3px_3px_0_0_var(--color-ink)]">
+              <p className="flex items-center gap-2 text-sm font-extrabold text-ink">
+                <ArrowUpRight className="h-4 w-4" /> Lending history
+              </p>
+              <ul className="mt-3 space-y-2">
+                {lent.map((l) => (
+                  <li key={l.name} className="rounded-lg bg-cream px-3 py-2">
+                    <p className="text-sm font-bold text-ink">{l.name}</p>
+                    <p className="text-xs font-semibold text-muted-foreground">
+                      To {l.to} · {l.when}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/my-stuff" className="btn-primary text-sm">
               View my listings
