@@ -8,6 +8,8 @@ export interface CampusItem {
   color: string;
   description: string;
   owner: string;
+  /** Optional photo (data URL) uploaded when listing the item. */
+  image?: string;
 }
 
 export const categories = [

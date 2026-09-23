@@ -83,6 +83,7 @@ export function addListing(input: {
   duration: string;
   location: string;
   description: string;
+  image?: string;
 }): UserListing {
   const current = read();
   const listing: UserListing = {
@@ -93,6 +94,7 @@ export function addListing(input: {
     duration: input.duration,
     location: input.location,
     description: input.description || "No extra details added yet.",
+    ...(input.image ? { image: input.image } : {}),
     color: palette[current.length % palette.length] ?? "bg-sky-100",
     owner: "You",
     createdAt: Date.now(),
