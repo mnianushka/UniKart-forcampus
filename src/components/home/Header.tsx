@@ -31,7 +31,7 @@ export function Header({ onListSomething }: HeaderProps) {
           <div className="grid h-9 w-9 place-items-center rounded-xl border-2 border-ink bg-white shadow-[3px_3px_0_0_var(--color-ink)]">
             <RefreshCw className="h-5 w-5" strokeWidth={2.5} />
           </div>
-          <span className="text-lg font-extrabold tracking-tight sm:text-xl">CampusLoop</span>
+          <span className="text-lg font-extrabold tracking-tight sm:text-xl">UniKart</span>
         </Link>
 
         {/* Desktop nav */}

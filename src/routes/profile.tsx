@@ -8,15 +8,15 @@ import { useUserListings } from "@/lib/listings";
 export const Route = createFileRoute("/profile")({
   head: () => ({
     meta: [
-      { title: "Profile — CampusLoop" },
+      { title: "Profile — UniKart" },
       {
         name: "description",
-        content: "Your CampusLoop profile: campus score, sharing activity, and the items you've listed.",
+        content: "Your UniKart profile: campus score, sharing activity, and the items you've listed.",
       },
-      { property: "og:title", content: "Profile — CampusLoop" },
+      { property: "og:title", content: "Profile — UniKart" },
       {
         property: "og:description",
-        content: "Your CampusLoop profile: campus score, sharing activity, and the items you've listed.",
+        content: "Your UniKart profile: campus score, sharing activity, and the items you've listed.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

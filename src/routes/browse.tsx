@@ -12,13 +12,13 @@ import { useAllItems } from "@/lib/listings";
 export const Route = createFileRoute("/browse")({
   head: () => ({
     meta: [
-      { title: "Browse Items — CampusLoop" },
+      { title: "Browse Items — UniKart" },
       {
         name: "description",
         content:
           "Browse books, electronics, sports gear, tools, and more shared by students on your campus.",
       },
-      { property: "og:title", content: "Browse Items — CampusLoop" },
+      { property: "og:title", content: "Browse Items — UniKart" },
       {
         property: "og:description",
         content:

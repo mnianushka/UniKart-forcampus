@@ -77,14 +77,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "CampusLoop" },
+      { title: "UniKart" },
       { name: "description", content: "Lend, borrow, and share with students around your campus." },
-      { name: "author", content: "CampusLoop" },
-      { property: "og:title", content: "CampusLoop" },
+      { name: "author", content: "UniKart" },
+      { property: "og:title", content: "UniKart" },
       { property: "og:description", content: "Lend, borrow, and share with students around your campus." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@campusloop" },
+      { name: "twitter:site", content: "@unikart" },
     ],
     links: [
       {

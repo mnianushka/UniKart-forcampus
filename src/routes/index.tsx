@@ -16,20 +16,20 @@ import { useAllItems } from "@/lib/listings";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "CampusLoop — Borrow, Lend & Share on Campus" },
+      { title: "UniKart — Borrow, Lend & Share on Campus" },
       {
         name: "description",
         content:
-          "CampusLoop helps university and hostel students lend, borrow, and share everyday items with people nearby.",
+          "UniKart helps university and hostel students lend, borrow, and share everyday items with people nearby.",
       },
       {
         property: "og:title",
-        content: "CampusLoop — Borrow, Lend & Share on Campus",
+        content: "UniKart — Borrow, Lend & Share on Campus",
       },
       {
         property: "og:description",
         content:
-          "CampusLoop helps university and hostel students lend, borrow, and share everyday items with people nearby.",
+          "UniKart helps university and hostel students lend, borrow, and share everyday items with people nearby.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
