@@ -13,15 +13,15 @@ import type { CampusItem } from "@/lib/items";
 export const Route = createFileRoute("/my-stuff")({
   head: () => ({
     meta: [
-      { title: "My Stuff — CampusLoop" },
+      { title: "My Stuff — UniKart" },
       {
         name: "description",
-        content: "Everything you've listed on CampusLoop, ready to lend or share with students nearby.",
+        content: "Everything you've listed on UniKart, ready to lend or share with students nearby.",
       },
-      { property: "og:title", content: "My Stuff — CampusLoop" },
+      { property: "og:title", content: "My Stuff — UniKart" },
       {
         property: "og:description",
-        content: "Everything you've listed on CampusLoop, ready to lend or share with students nearby.",
+        content: "Everything you've listed on UniKart, ready to lend or share with students nearby.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
