@@ -1,5 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Trophy, Package, Clock, Star, MapPin } from "lucide-react";
+import {
+  Trophy,
+  Package,
+  Clock,
+  Star,
+  MapPin,
+  ArrowDownLeft,
+  ArrowUpRight,
+  Plus,
+} from "lucide-react";
 
 import { Header } from "@/components/home/Header";
 import { Footer } from "@/components/home/Footer";
