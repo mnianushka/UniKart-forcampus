@@ -1,7 +1,8 @@
-import { X } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { ImagePlus, X } from "lucide-react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import { categories } from "@/lib/items";
 import { addListing } from "@/lib/listings";
+import { fileToDataUrl } from "@/lib/image";
 
 interface ListItemModalProps {
   onClose: () => void;
@@ -12,6 +13,19 @@ const inputClass =
 
 export function ListItemModal({ onClose }: ListItemModalProps) {
   const [submitted, setSubmitted] = useState(false);
+  const [photo, setPhoto] = useState("");
+  const [photoError, setPhotoError] = useState("");
+
+  async function handlePhoto(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setPhotoError("");
+    try {
+      setPhoto(await fileToDataUrl(file));
+    } catch {
+      setPhotoError("We couldn't use that picture. Try a JPG or PNG.");
+    }
+  }
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -24,6 +38,7 @@ export function ListItemModal({ onClose }: ListItemModalProps) {
       duration: String(form.get("duration") ?? "").trim(),
       location: String(form.get("location") ?? "").trim(),
       description: String(form.get("description") ?? "").trim(),
+      image: photo,
     });
     setSubmitted(true);
   }
